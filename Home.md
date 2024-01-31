@@ -247,7 +247,7 @@ One or the other in a $PATH location:
 - mpvloop (MPVLOOPF)
 
 # MPVIVAL
-MPVIVAL is a bash script that runs MPV with the start and length of playback set based on intervals of the total duration.
+MPVIVAL is a bash script that runs MPV with the start and length of playback set based on intervals of the total duration of a file.
 
 ## Usage
 ```
