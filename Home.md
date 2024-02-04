@@ -3,8 +3,8 @@ MPVLOOP and MPVCLIP are bash scripts that execute MPV with playback options for 
 
 ## Usage
 ```
-mpvloop {[<mpv profile,...>] [<loop pattern> | --ll] [path/]filename | --lpat <timestamp range>... | [--help | --version]}
-mpvclip {[<mpv profile,...>] [<loop pattern> | --ll] [path/]filename | --lpat <timestamp range>... | [--help | --version]}
+mpvloop {[<mpv profile,...>] [<loop pattern> | --ll] [path/]filename | --lpat <timestamp range>... | --help | --version}
+mpvclip {[<mpv profile,...>] [<loop pattern> | --ll] [path/]filename | --lpat <timestamp range>... | --help | --version}
 ```
 
 ## Description
@@ -163,12 +163,12 @@ MPVCLIPF and MPVLOOPF are bash scripts that run MPVCLIP and MPVLOOP to play tagg
 
 ## Usage
 ```
-mpvclipf {[<mpv profile,...>] <tag> [--ll] pathname | [--help | --version]}
-mpvloopf {[<mpv profile,...>] <tag> [--ll] pathname | [--help | --version]}
+mpvclipf {[<mpv profile,...>] <tag> [-p <pattern> | --ll] [path/]filename | --help | --version}
+mpvloopf {[<mpv profile,...>] <tag> [-p <pattern> | --ll] [path/]filename | --help | --version}
 ```
 
 ## Description
-Once for each tagged clip/loop pattern associated with a file and an optional MPV profile:
+Once for each tagged clip/loop pattern associated with a file and optionally a path pattern and MPV profile:
 
 MPVCLIPF executes MPVCLIP; MPVLOOPF executes MPVLOOP; the file plays according to the tagged pattern.
 
@@ -193,6 +193,21 @@ $ mpvloopf Earth path/to
 How MPVLOOP is run:
 ```
 $ mpvloop a12b34 path/to/foo-a12b34Earth-a23b45Mars.mp4
+```
+
+### -p \<pattern\>
+Compares a shell pattern with the concatenation of a directory name and the base name of the file. The test applies to the full path.
+
+#### Example
+For MPVLOOPF command line:
+```
+$ mpvloopf Earth -p "*Saturn*" path/to
+```
+How MPVLOOP is run:
+```
+$ mpvloop a12b34 path/to/Saturn/foo-a12b34Earth-a23b45Mars.mp4 ; \
+mpvloop a12b34 path/to/foo-a12b34Earth-a23b45Mars-a34b56Saturn.mp4
+
 ```
 
 ### \<mpv profile,...\>
@@ -251,7 +266,7 @@ MPVIVAL is a bash script that runs MPV with the start and length of playback set
 
 ## Usage
 ```
-mpvival {[<mpv profile>] <clip duration> <interval scale> [--ll] file | --help | --version}
+mpvival {[<mpv profile>] <clip duration> <interval scale> [--ll] [path/]filename | --help | --version}
 ```
 
 ## Description
@@ -321,10 +336,10 @@ mpv --start=54 --length=1 --profile=gpu-hq foo.mp4
 ```
 
 ### \<clip duration\>
-How long a file should play during each interval of the total duration in seconds. MPV option --length.
+How long a file should play during each interval of the total duration in seconds.
 
 ### \<interval scale\>
-An integer between 1 and 5 for the interval scale where the higher the number, the more intervals and therefore the more times the file is played.
+An integer between 1 and 5 where the higher the number, the more intervals and therefore the more times the file is played.
 
 ### --ll file
 Plaintext playlist where each line is a file location. A line must not contain blanks, otherwise it is ignored.
