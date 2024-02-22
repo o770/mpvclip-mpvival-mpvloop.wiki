@@ -374,3 +374,21 @@ Print help summary.
 - GNU Grep
 - mpv
 
+# See Also
+An option to parse and convert timestamps to clip patterns is available in the scripts, but MPV can help and print seconds instead.
+
+When lowercase L is pressed to set up a loop (this tip is included in the scripts). Add this line to your input.conf:
+```
+l ab-loop ; print-text "My text: ${=time-pos}"
+```
+With another key assigned just to print the playback time in seconds, like for the lowercase A here:
+```
+a print-text "My text: ${=time-pos}"
+```
+On the status line if this option is entered on the command line:
+```
+--term-status-msg='${=playback-time}'
+```
+
+Once the time in seconds is known, simply move the radix point one place to the right in the clip and loop patterns to read with the bash scripts.
+
