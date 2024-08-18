@@ -82,7 +82,7 @@ How MPV is run:
 $ mpv --start=0.1 --end=0.2 --profile=gpu-hq foo-a1b2.mp4
 ```
 
-### \<loop pattern\>
+### \<loop pattern\>...
 Play files according to this optional pattern. Other patterns in filenames, if any, are ignored.
 
 #### Examples
