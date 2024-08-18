@@ -3,8 +3,8 @@ MPVLOOP and MPVCLIP are bash scripts that execute MPV with playback options for 
 
 ## Usage
 ```
-mpvloop {[<mpv profile,...>] [<loop pattern> | --ll] [path/]filename | --lpat <timestamp range>... | --help | --version}
-mpvclip {[<mpv profile,...>] [<loop pattern> | --ll] [path/]filename | --lpat <timestamp range>... | --help | --version}
+mpvloop {[<mpv profile,...>] [<loop pattern>... | -l] [-s] [path/]filename | --lpat <timestamp range>... | --help | --version}
+mpvclip {[<mpv profile,...>] [<clip pattern>... | -l] [-s] [path/]filename | --lpat <timestamp range>... | --help | --version}
 ```
 
 ## Description
@@ -58,7 +58,7 @@ mpv --start=1 --end=2 foo-a1b2-a10b20.mp4
 ```
 
 ## Options
-MPV profile names and a single loop pattern can be entered without flags on the command line. Usage is printed if no arguments are given.
+MPV profile names and any number of clip patterns without flags can be entered on the command line. Usage is printed if no arguments are given.
 
 ### \<mpv profile,...\>
 Name of the MPV profile to use.
@@ -103,13 +103,12 @@ How MPV is run:
 $ mpv --start=1 --end=2 foo-a1b2.mp4
 ```
 
-### --ll file
+### -l file
 Plaintext playlist with commas to separate a single file followed by any number of associated patterns on each line. Patterns in filenames, if any, are ignored.
 
 A line which does not satisfy all of the conditions below is also ignored:
 - There is comma.
 - There is loop/clip pattern.
-- There are no blank spaces.
 - The first field is a regular file.
 
 #### Example
@@ -129,6 +128,9 @@ How MPVCLIP runs MPV:
 $ mpv --start=0.1 --end=0.2 path/to/foo1.mp4 ; \
 mpv --start=12.3 path/to/foo1.mp4 ; mpv --end=12.3 foo2.mp4
 ```
+
+### -s
+Shuffle the file list. With -l, options must be combined in any order, for example: -ls.
 
 ### --lpat \<timestamp range\>...
 Print loop patterns equivalent to the timestamp ranges entered in any of the following three formats. Decisecond place is optional. A single missing timestamp translates to zero in the loop pattern:
@@ -154,7 +156,7 @@ Print help summary.
 - Awk
 - file (command)
 - GNU Bourne-Again SHell (Bash)
-- GNU Coreutils (basename, cut, echo, paste, realpath, tail, tr, wc)
+- GNU Coreutils
 - GNU Grep
 - mpv
 
@@ -163,8 +165,8 @@ MPVCLIPF and MPVLOOPF are bash scripts that run MPVCLIP and MPVLOOP to play tagg
 
 ## Usage
 ```
-mpvclipf {[<mpv profile,...>] <tag> [-p <pattern> | --ll] [path/]filename | --help | --version}
-mpvloopf {[<mpv profile,...>] <tag> [-p <pattern> | --ll] [path/]filename | --help | --version}
+mpvclipf {[<mpv profile,...>] <tag> [-p <pattern> | -l] [-s] [path/]filename | --help | --version}
+mpvloopf {[<mpv profile,...>] <tag> [-p <pattern> | -l] [-s] [path/]filename | --help | --version}
 ```
 
 ## Description
@@ -201,7 +203,7 @@ Compares a shell pattern with the concatenation of a directory name and the base
 #### Example
 For MPVLOOPF command line:
 ```
-$ mpvloopf Earth -p "*Saturn*" path/to
+$ mpvloopf Earth -p Saturn path/to
 ```
 How MPVLOOP is run:
 ```
@@ -223,13 +225,12 @@ How MPVLOOP is run:
 $ mpvloop a1b2 --profile=gpu-hq path/to/foo-a1b2Pluto.mp4
 ```
 
-### --ll file
+### -l file
 Plaintext playlist with commas to separate a single file followed by any number of associated patterns on each line. A tagged clip or loop plays if it matches the specified tag. Patterns in file names, if any, are ignored.
 
 A line which does not satisfy all of the conditions below is also ignored:
 - There is comma.
 - There is clip/loop pattern.
-- There are no blank spaces.
 - The first field is a regular file.
 
 #### Example
@@ -243,6 +244,9 @@ How MPVLOOPF runs MPVLOOP:
 $ mpvloop a1b2 path/to/foo1.mp4 ; mpvloop a0b123 foo2.mp4
 ```
 
+### -s file
+Shuffle the file list. With -l, options must be combined in any order, for example: -ls.
+
 ### --version
 Display version information.
 
@@ -252,7 +256,7 @@ Print help summary.
 ## Dependencies
 - file (command)
 - GNU Bourne-Again SHell (Bash)
-- GNU Coreutils (basename, cut, echo, tr)
+- GNU Coreutils
 - GNU Findutils (find)
 - GNU Grep
 - mpv
@@ -266,7 +270,7 @@ MPVIVAL is a bash script that runs MPV with the start and length of playback set
 
 ## Usage
 ```
-mpvival {[<mpv profile>] <clip duration> <interval scale> [--ll] [path/]filename | --help | --version}
+mpvival {[<mpv profile,...>] <clip duration> <interval scale> [-l|-s|-t] [path/]filename | --help | --version}
 ```
 
 ## Description
@@ -339,10 +343,11 @@ mpv --start=54 --length=1 --profile=gpu-hq foo.mp4
 How long a file should play during each interval of the total duration in seconds.
 
 ### \<interval scale\>
-An integer between 1 and 5 where the higher the number, the more intervals and therefore the more times the file is played.
+An integer between 1 and 5 where the higher the number, the more intervals and therefore the more times the file is played. How many times the file list is
+repeated with the -t option.
 
-### --ll file
-Plaintext playlist where each line is a file location. A line must not contain blanks, otherwise it is ignored.
+### -l file
+Plaintext playlist where each line is a file location.
 
 #### Example
 For the playlist file foo.txt that contains the following two lines, where foo1.mp4 is 1 minute and foo2.mp4 is 2 minutes:
@@ -352,7 +357,7 @@ foo2.mp4
 ```
 And command line:
 ```
-$ mpvival 2 1 --ll foo.txt
+$ mpvival 2 1 -l foo.txt
 ```
 How MPV is run with a random start time:
 ```
@@ -360,6 +365,13 @@ $ mpv --start=21 --length=2 /path/to/foo1.mp4 ; \
 mpv --start=17 --length=2 foo2.mp4 ; \
 mpv --start=84 --length=2 foo2.mp4
 ```
+
+### -s file
+Shuffle the file list. Options must be combined in any order with -t or -l, for example: -tls.
+
+### -t file
+Each file is played once each time the file list is repeated. With -l, options must be combined in any order, for example: -tl.
+
 ### --version
 Display version information.
 
@@ -370,7 +382,7 @@ Print help summary.
 - FFmpeg (ffprobe)
 - file (command)
 - GNU Bourne-Again SHell (Bash)
-- GNU Coreutils (basename, echo, paste, realpath, shuf)
+- GNU Coreutils
 - GNU Grep
 - mpv
 
